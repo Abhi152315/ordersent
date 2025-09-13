@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Kart - Order Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .success-message {
+            background-color: #dff2d8;
+            color: #4F8A10;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .error-message {
+            background-color: #ffd2d2;
+            color: #d8000c;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f8f8;
+            border-top: 1px solid #eee;
+        }
+        
+        .whatsapp-contact {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .whatsapp-contact a {
+            color: #25D366;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://i.ibb.co/XxZqVwkY/Screenshot-1-removebg-preview.png" alt="Urban Kart Logo" class="logo">
+            <h1>Order Form</h1>
+        </header>
+        
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}">
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="landmark">Landmark</label>
+                <input type="text" id="landmark" name="landmark" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pincode">Pincode</label>
+                <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}">
+            </div>
+            
+            <button type="submit">Confirm Order</button>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            Your order has been placed successfully! Thank you for shopping with Urban Kart.
+        </div>
+        
+        <div id="errorMessage" class="error-message">
+            There was an error processing your order. Please try again or contact us via WhatsApp.
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>URBAN KART</p>
+            <div class="whatsapp-contact">
+                Contact us on WhatsApp: <a href="https://wa.me/918088659806" target="_blank">8088659806</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyJzwGOOFefGccSi5on0Ko3ySWrriAZlsZcV_Ki6gkIwJ0L_tFxVPqmGc-L2GKsnxmbkQ/exec';
+        
+        const form = document.getElementById('orderForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Basic validation
+            const mobile = document.getElementById('mobile');
+            const pincode = document.getElementById('pincode');
+            
+            if (!mobile.value.match(/[0-9]{10}/)) {
+                alert('Please enter a valid 10-digit mobile number');
+                mobile.focus();
+                return;
+            }
+            
+            if (!pincode.value.match(/[0-9]{6}/)) {
+                alert('Please enter a valid 6-digit pincode');
+                pincode.focus();
+                return;
+            }
+            
+            // Show loading state on button
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'Processing...';
+            submitButton.disabled = true;
+            
+            fetch(scriptURL, { 
+                method: 'POST', 
+                body: new FormData(form),
+                mode: 'no-cors'
+            })
+            .then(response => {
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+                form.reset();
+            })
+            .catch(error => {
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+                console.error('Error!', error.message);
+            })
+            .finally(() => {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+                
+                // Hide messages after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    errorMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
